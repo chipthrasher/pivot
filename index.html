@@ -37,7 +37,7 @@
 </head>
 
 <body>
-    <img id="slideshow" src="/assets/dj0.jpg" alt="Slideshow image">
+    <img id="slideshow" src="/assets/bg/0.jpg" alt="Slideshow image">
 
     <div id="container">
         <div class="fullpage">
@@ -46,10 +46,11 @@
             </header> -->
             <header>
                 <div id="left">
+                    &nbsp;
                     <!-- <a href="/">&larr; Home</a> -->
                 </div>
                 <div id="center">
-                    <a href="/">PIVOT DJ</a>
+                    <a href="/"><img class="logo" src="/assets/logo.svg" alt="Pivot DJ"></a>
                 </div>
                 <div id="right">
                     <a href="mailto:contact@pivotdj.com"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -59,14 +60,21 @@
                             </path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg></a>
+                    <a href="https://instagram.com/pivotdj"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg></a>
                 </div>
             </header>
             <main class="content">
                 <div class="title-container"> <!-- For removing flex behavior from these children -->
                     <div class="title">The perfect addition to your <span class="word-wrapper"><span
                                 id="rotating-word">wedding</span></span></div>
-                    <div class="subtitle">Serving central North Carolina.</div>
-                    <a href="mailto:contact@pivotdj.com"><button>Contact us</button></a>
+                    <div class="subtitle">Serving all areas of North Carolina.</div>
+                    <a href="mailto:contact@pivotdj.com"><button>Tell us your wedding date!</button></a>
                 </div>
             </main>
             <footer>
@@ -319,6 +327,7 @@
                 <div class="fade">Serving Raleigh, Durham, Greensboro, Winston-Salem, Charlotte, and more locations in
                     North Carolina.</div>
                 <div class="footer-columns">
+                    <a target="_blank" href="https://share.google/p9ru7HpibLNDoryTF"><img alt="As Seen on Google" border="0" src="/assets/google.png" width="100"></a>
                     <a target="_blank"
                         href="https://www.theknot.com/marketplace/redirect-2095259?utm_source=vendor_website&utm_medium=banner&utm_term=2c497279-8a3f-4883-9892-98532b656bb8&utm_campaign=vendor_badge_assets"><img
                             alt="As Seen on The Knot" border="0" src="/assets/knot.png" width="100"></a>
@@ -367,8 +376,8 @@
 
             // Slideshow
 
-            const images = Array.from({ length: 7 }, (_, i) => `/assets/dj${i}.jpg`);
-            const delay = 5000; // 5 seconds
+            const images = Array.from({ length: 7 }, (_, i) => `/assets/bg/${i}.jpg`);
+            const delay = 4000;
             const preloaded = [];
 
             for (let i = 0; i < images.length; i++) {

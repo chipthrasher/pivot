@@ -80,7 +80,11 @@ header #center {
 }
 
 header #center:hover {
-    transform: rotate(5deg);
+    transform: scale(1.02);
+}
+
+header #center .logo {
+    width: 7rem;
 }
 
 header #right {
@@ -95,6 +99,7 @@ header.notice {
     font-size: 0.8em;
     background: #cc9c00;
 }
+
 
 .footer-columns {
     display: flex;
