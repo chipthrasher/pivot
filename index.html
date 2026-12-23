@@ -37,7 +37,16 @@
 </head>
 
 <body>
-    <img id="slideshow" src="/assets/bg/0.jpg" alt="Slideshow image">
+    <img id="slideshow" alt="Slideshow image">
+    <script>
+        // Shuffle background photos so each page load starts somewhere different
+        const slideshowImages = Array.from({ length: 7 }, (_, i) => `/assets/bg/${i}.jpg`);
+        for (let i = slideshowImages.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [slideshowImages[i], slideshowImages[j]] = [slideshowImages[j], slideshowImages[i]];
+        }
+        document.getElementById('slideshow').src = slideshowImages[0];
+    </script>
 
     <div id="container">
         <div class="fullpage">
@@ -60,19 +69,23 @@
                             </path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg></a>
-                    <a href="https://instagram.com/pivotdj"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                        </svg></a>
                 </div>
             </header>
             <main class="content">
                 <div class="title-container"> <!-- For removing flex behavior from these children -->
-                    <div class="title">The perfect addition to your <span class="word-wrapper"><span
-                                id="rotating-word">wedding</span></span></div>
+                    <div class="title"><span class="word-wrapper"><span id="rotating-word">Your dream wedding, brought
+                                to life</span></span></div>
+                    <script>
+                        // Shuffle rotating words once per page load (Fisher-Yates), keeping a non-empty one first
+                        const words = ["The perfect addition to your wedding", "Your dream wedding, brought to life", "Award-winning DJs and MCs"];
+                        for (let i = words.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [words[i], words[j]] = [words[j], words[i]];
+                        }
+                        const firstWord = words.findIndex(w => w !== "");
+                        [words[0], words[firstWord]] = [words[firstWord], words[0]];
+                        document.getElementById("rotating-word").textContent = words[0];
+                    </script>
                     <div class="subtitle">Serving all areas of North Carolina.</div>
                     <a href="mailto:contact@pivotdj.com"><button>Tell us your wedding date!</button></a>
                 </div>
@@ -270,7 +283,10 @@
                     </div>
                     <div class="review">
                         <div class="review-text">
-                            DJ Daniel was amazing! He worked with our requests, supported our live musicians we hired and when we made a last minute change he adapted really quick. We made some last minute requests and DJ Daniel incorporated them seamlessly without missing a beat! Highly recommended!
+                            DJ Daniel was amazing! He worked with our requests, supported our live musicians we hired
+                            and when we made a last minute change he adapted really quick. We made some last minute
+                            requests and DJ Daniel incorporated them seamlessly without missing a beat! Highly
+                            recommended!
                         </div>
                         <div class="review-author">
                             E&J (Durham)
@@ -320,14 +336,24 @@
                         <img src="/assets/star.svg" width="20" height="20" alt="">
                     </div>
                 </section>
-
             </div>
             <footer>
+                <div>
+                    <a href="https://instagram.com/pivotdj"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+                            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg></a>
+
+                </div>
                 <div>Pivot DJ LLC &copy; 2026. All rights reserved.</div>
                 <div class="fade">Serving Raleigh, Durham, Greensboro, Winston-Salem, Charlotte, and more locations in
                     North Carolina.</div>
                 <div class="footer-columns">
-                    <a target="_blank" href="https://share.google/p9ru7HpibLNDoryTF"><img alt="As Seen on Google" border="0" src="/assets/google.png" width="100"></a>
+                    <a target="_blank" href="https://share.google/p9ru7HpibLNDoryTF"><img alt="As Seen on Google"
+                            border="0" src="/assets/google.png" width="100"></a>
                     <a target="_blank"
                         href="https://www.theknot.com/marketplace/redirect-2095259?utm_source=vendor_website&utm_medium=banner&utm_term=2c497279-8a3f-4883-9892-98532b656bb8&utm_campaign=vendor_badge_assets"><img
                             alt="As Seen on The Knot" border="0" src="/assets/knot.png" width="100"></a>
@@ -344,7 +370,6 @@
         <script>
             // Rotating words
 
-            const words = ["wedding", "party", "private event", "formal", "prom"];
             let index = 0;
             const el = document.getElementById("rotating-word");
 
@@ -376,7 +401,7 @@
 
             // Slideshow
 
-            const images = Array.from({ length: 7 }, (_, i) => `/assets/bg/${i}.jpg`);
+            const images = slideshowImages;
             const delay = 4000;
             const preloaded = [];
 
