@@ -103,6 +103,7 @@ header.notice {
 
 .footer-columns {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 1em;
@@ -427,8 +428,7 @@ a:has(> button) {
 
     /* Full-bleed: cancel out the .bg side padding */
     margin: -3rem -3rem 3rem;
-    padding: 3rem 0 2rem;
-    border-bottom: 1px solid #eee;
+    padding: 3rem 0 0;
 
     /* Horizontally center everything inside */
     display: flex;
@@ -501,10 +501,37 @@ a:has(> button) {
     color: #333;
 }
 
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin-bottom: 1em;
+}
+
+.review-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-repeat: no-repeat;
+}
+
+/* Size/position crop each photo in on the DJ's face */
+.review-avatar-chip {
+    background-image: url(/assets/chip-old.jpg);
+    background-size: 137% auto;
+    background-position: 49% 30%;
+}
+
+.review-avatar-daniel {
+    background-image: url(/assets/daniel.jpg);
+    background-size: 153% auto;
+    background-position: 47% 40%;
+}
+
 .review-stars {
     display: flex;
     gap: 0.15em;
-    margin-bottom: 1em;
 }
 
 .review-text {

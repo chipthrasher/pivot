@@ -34,27 +34,32 @@
 
         gtag('config', 'G-9B3NSPTKXT');
     </script>
-    <!-- Reviews shown in the carousel. Set "hidden": true to leave one out. -->
+    <!-- Reviews shown in the carousel. "dj" picks the profile pic ("chip" or "daniel"). Set "hidden": true to leave one out. -->
     <script type="application/json" id="reviews-data">
         [
             {
-                "text": "**DJ Daniel** did a great job at our wedding! He was personable, friendly, and played great music. We highly recommend them!",
+                "dj": "daniel",
+                "text": "DJ Daniel did a great job at our wedding! He was personable, friendly, and played great music!",
                 "author": "I&B (Raleigh)"
             },
             {
-                "text": "**DJ CHIP**!!! He **kept everyone involved of all ages** and it is such a nice touch to have a dj who actually mixes songs into other songs. We really lucked out finding DJ Chip.",
+                "dj": "chip",
+                "text": "He **kept everyone involved of all ages** and it is such a nice touch to have a DJ who actually mixes songs into other songs! We really lucked out finding DJ Chip!",
                 "author": "S&A (Greensboro)"
             },
             {
-                "text": "**DJ Daniel** was amazing! Kept everyone on the dance floor. Energy was on point! **Highly recommended**!",
+                "dj": "daniel",
+                "text": "DJ Daniel was amazing! **Kept everyone on the dance floor.** Energy was on point!",
                 "author": "E&J (Durham)"
             },
             {
-                "text": "**DJ Chip** was perfect for our wedding! One of our big highlights of the day was the dancing, me and my husband had a blast and it made a huge difference having someone there to coordinate the music flow. What really stood out to us was how attentive he was with our guests! Both my mom and mother in law made some throwback requests on the spot, and he worked them in seamlessly without missing a beat. It was those kinds of personalized touches that kept the dance floor packed all night. If you want a DJ that can perfectly match the energy of the room and keep the flow from going from ceremony to send off, i’d highly recommend DJ Chip!",
+                "dj": "chip",
+                "text": "DJ Chip was perfect for our wedding! One of our big highlights of the day was the dancing, me and my husband had a blast and it made a huge difference having someone there to coordinate the music flow. What really stood out to us was how attentive he was with our guests! Both my mom and mother in law made some throwback requests on the spot, and he worked them in seamlessly without missing a beat. It was those kinds of personalized touches that kept the dance floor packed all night. If you want a DJ that can perfectly match the energy of the room and keep the flow from going from ceremony to send off, i’d highly recommend DJ Chip!",
                 "author": "J&P (Greensboro)",
                 "hidden": true
             },
             {
+                "dj": "chip",
                 "text": "We received **raving reviews** from all our wedding guests about DJ Chip. He was beyond professional—fantastic communication throughout the whole process.",
                 "author": "M&K (Raleigh)"
             }
@@ -76,9 +81,9 @@
 
     <div id="container">
         <div class="fullpage">
-            <!-- <header class="notice">
-                Header
-            </header> -->
+            <header class="notice">
+                Now booking 2027—2028!
+            </header>
             <header>
                 <div id="left">
                     &nbsp;
@@ -122,7 +127,7 @@
         </div>
         <div class="bg">
             <section class="review-section">
-                <h3>See what others are saying</h3>
+                <h3>What our clients are saying</h3>
                 <div class="review-carousel">
                     <button class="review-nav review-prev" aria-label="Previous reviews">&larr;</button>
                     <div class="review-viewport">
@@ -134,18 +139,17 @@
                 <!-- <h5>See more reviews on <a class="link"
                         href="https://www.theknot.com/marketplace/redirect-2095259?utm_source=vendor_website&utm_medium=banner&utm_term=2c497279-8a3f-4883-9892-98532b656bb8&utm_campaign=vendor_badge_assets">The
                         Knot</a> & <a class="link" href="https://share.google/p9ru7HpibLNDoryTF">Google</a></h5> -->
-                <div>
+                <!-- <div>
                     <a href="mailto:contact@pivotdj.com"><button>Check our dates</button></a>
-                </div>
+                </div> -->
             </section>
             <div class="columns">
                 <main>
                     <div>
                         <!-- <div style="opacity: 0.5; font-style: italic">Reviews coming soon.</div> -->
                         <div>
-                            We make your special moments unforgettable. <br><br>
-                            You can expect an easy planning process, music tailored to your tastes, and a packed dance
-                            floor!
+                            We're here to host your party! <br><br>
+                            You can expect an easy planning process, music tailored to your tastes, and a great time for all your guests!
                         </div>
                         <div>
                             <a href="mailto:contact@pivotdj.com"><button>Contact us</button></a>&nbsp; to see if we are
@@ -223,51 +227,74 @@
                                     <span class="faq-toggle">+</span>
                                 </div>
                                 <div class="faq-answer">
-                                    Your wedding guests want to feel romance, social connection, and excitement! We unlock these emotions.
-                                    <br><br>We read your crowd at every moment & respond with the perfect song. We also MC your wedding, keeping the night flowing & your guests happy. There's nothing worse than a reception that drags on without direction!
-                                    <br><br>If you want to turn your wedding from an average dinner into a night your guests will never forget, you should hire a wedding DJ!
+                                    <strong>Your wedding guests want to feel romantic, socialize, and let loose on the
+                                        dance floor!</strong>
+                                    <br><br>We're here to <i>unlock</i> all these feelings for your guests, playing the
+                                    perfect song to soundtrack your special moments in real time!
+                                    <br><br>As we are also the MCs of your wedding, we keep your guests in the loop
+                                    about where their attention should be.
+                                    <br><br>You can relax knowing that your guests will have a great time!
+                                    <br><br>If you want to turn your wedding from an <strong>average dinner</strong>
+                                    into <strong>a night your guests will never forget</strong>, you should hire us!
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    What types of events do you DJ?
+                                    Can I give you a playlist?
                                     <span class="faq-toggle">+</span>
                                 </div>
                                 <div class="faq-answer">
-                                    We play weddings, corporate events, private parties, and school dances. Each
-                                    event is unique, so we work closely with you to create the perfect atmosphere.
+                                    Absolutely! We're here to serve you, so we're happy to accommodate any of your
+                                    musical preferences! In fact, we encourage you to give us a playlist of your
+                                    favorite songs & your "do not play" list!
+                                    <br><br>
+                                    With that being said, you're paying us to be <strong>better</strong> than a
+                                    playlist. We read the crowd & respond with the perfect song!
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    What is your pricing?
+                                    How much experience do you have?
                                     <span class="faq-toggle">+</span>
                                 </div>
                                 <div class="faq-answer">
-                                    Our wedding packages start at $1200! <a class="link" data-scroll-to="#contact">Reach out</a> for a personalized quote!
+                                    We have 60+ weddings of experience! Take a look at our reviews on <a class="link"
+                                        href="https://www.theknot.com/marketplace/redirect-2095259?utm_source=vendor_website&utm_medium=banner&utm_term=2c497279-8a3f-4883-9892-98532b656bb8&utm_campaign=vendor_badge_assets"
+                                        target="_blank">The Knot</a> or <a class="link"
+                                        href="https://share.google/p9ru7HpibLNDoryTF" target="_blank">Google</a> to see
+                                    how our past clients felt about our services!
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    Can I provide a playlist?
+                                    What are your packages & pricing?
                                     <span class="faq-toggle">+</span>
                                 </div>
                                 <div class="faq-answer">
-                                    Absolutely! We actually ask you for all your favorite songs, plus any songs we should avoid!
+                                    We have one package: full service!
+                                    <br><br>Starting at $1200, we play your reception, support your ceremony, and even
+                                    setup a speaker for your cocktail hour!
+                                    <br><br> We require a deposit to secure your date, which is due shortly after
+                                    signing a contract with us! The rest will be due 7 days before your event. We accept
+                                    online payments via
+                                    credit, debit, or bank transfer!
+
+                                    <br><br><a class="link" data-scroll-to="#contact">Reach
+                                        out</a> to make sure we're available on your date!
                                 </div>
                             </div>
                             <div class="faq-item">
                                 <div class="faq-question">
-                                    What's the process for booking?
+                                    How can I book with you?
                                     <span class="faq-toggle">+</span>
                                 </div>
                                 <div class="faq-answer">
-                                    1. We'll chat about your event, and send you a quote!<br><br>
-                                    2. If the quote looks good, we'll send you a contract & require a 50% deposit to
-                                    secure your date.<br><br>
-                                    3. We'll chat again to go over the details & make a playlist based on your
-                                    preferences.<br><br>
-                                    4. We'll show up early to set up, and make sure everything goes smoothly!
+                                    The booking process is simple!
+                                    <br><br><a class="link" data-scroll-to="#contact">Reach out</a> to us via email or
+                                    phone to make sure we're available. We'll send you a contract and require a deposit
+                                    to secure your booking!
+                                    <br><br>Once you're booked, we'll schedule a meeting to setup the perfect playlist
+                                    for your special day!
                                 </div>
                             </div>
                         </div>
@@ -295,10 +322,10 @@
                     North Carolina.</div>
                 <div class="footer-columns">
                     <a target="_blank" href="https://share.google/p9ru7HpibLNDoryTF"><img alt="As Seen on Google"
-                            border="0" src="/assets/google.png" width="100"></a>
+                            border="0" src="/assets/google.png" width="80"></a>
                     <a target="_blank"
                         href="https://www.theknot.com/marketplace/redirect-2095259?utm_source=vendor_website&utm_medium=banner&utm_term=2c497279-8a3f-4883-9892-98532b656bb8&utm_campaign=vendor_badge_assets"><img
-                            alt="As Seen on The Knot" border="0" src="/assets/knot.png" width="100"></a>
+                            alt="As Seen on The Knot" border="0" src="/assets/knot.png" width="80"></a>
                     <a target="_blank" href="https://www.zola.com/wedding-vendors/wedding-bands-djs/pivot-dj"><img
                             alt="As Seen on Zola" border="0" src="/assets/zola.png" width="80"></a>
 
@@ -368,9 +395,15 @@
             const track = document.querySelector('.review-track');
             const reviewData = JSON.parse(document.getElementById('reviews-data').textContent)
                 .filter(r => !r.hidden);
-            const reviews = reviewData.map(({ text, author }) => {
+            const reviews = reviewData.map(({ dj, text, author }) => {
                 const card = document.createElement('div');
                 card.className = 'review';
+                const header = document.createElement('div');
+                header.className = 'review-header';
+                const avatar = document.createElement('div');
+                avatar.className = `review-avatar review-avatar-${dj}`;
+                avatar.setAttribute('role', 'img');
+                avatar.setAttribute('aria-label', `DJ ${dj[0].toUpperCase()}${dj.slice(1)}`);
                 const stars = document.createElement('div');
                 stars.className = 'review-stars';
                 stars.setAttribute('aria-label', '5 stars');
@@ -389,7 +422,8 @@
                 const by = document.createElement('div');
                 by.className = 'review-author';
                 by.textContent = author;
-                card.append(stars, body, by);
+                header.append(avatar, stars);
+                card.append(header, body, by);
                 return card;
             });
             for (let i = reviews.length - 1; i > 0; i--) {
