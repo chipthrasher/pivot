@@ -23,8 +23,8 @@
     <meta name="copyright" content="Pivot DJ LLC">
     <meta name="robots" content="index,follow">
     <link rel="stylesheet" href="/main.css">
-    <link rel="icon" href="/assets/favicon-dj.png" type="image/png">
-    <link rel="apple-touch-icon" href="/assets/favicon-dj.png">
+    <link rel="icon" href="/assets/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/assets/apple.png">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9B3NSPTKXT"></script>
     <script>
@@ -152,12 +152,19 @@
                             available on your date!
                         </div>
                         <br>
+                        <section class="photo-carousel" aria-label="Event photos">
+                            <h2>Pivot in Action</h2>
+                            Event
+                            <button class="review-nav photo-prev" aria-label="Previous photo">&larr;</button>
+                            <div class="photo-track"></div>
+                            <button class="review-nav photo-next" aria-label="Next photo">&rarr;</button>
+                        </section>
                         <div class="faq-section">
                             <h2>Meet the Team</h2>
                             <div class="team">
                                 <div>
                                     <img src="/assets/chip.jpg" alt="DJ Chip">
-                                    <h3>DJ Chip Thrasher</h3>
+                                    <h3>DJ Chip</h3>
                                     <!-- <div class="team-locations team-location"><svg xmlns="http://www.w3.org/2000/svg"
                                             width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -178,7 +185,7 @@
                                 </div>
                                 <div>
                                     <img src="/assets/daniel.jpg" alt="DJ Daniel">
-                                    <h3>DJ Daniel Schimtzek</h3>
+                                    <h3>DJ Daniel</h3>
                                     <!-- <div class="team-locations">
                                         <div class="team-location"><svg xmlns="http://www.w3.org/2000/svg" width="14"
                                                 height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -425,6 +432,53 @@
             document.querySelector('.review-next').addEventListener('click', () => { nextReview(); startReviews(); });
             document.querySelector('.review-prev').addEventListener('click', () => { prevReview(); startReviews(); });
             startReviews();
+
+            // Photo carousel: every image in /assets/vertical, shuffled once per load, auto-advances
+
+            const PHOTO_COUNT = 11; // 00.jpg through 10.jpg; update when adding photos
+            const photoTrack = document.querySelector('.photo-track');
+            const photos = Array.from({ length: PHOTO_COUNT }, (_, i) => {
+                const photo = document.createElement('img');
+                photo.loading = 'lazy';
+                photo.alt = 'Pivot DJ event photo';
+                photo.src = `/assets/vertical/${String(i).padStart(2, '0')}.jpg`;
+                return photo;
+            });
+            for (let i = photos.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [photos[i], photos[j]] = [photos[j], photos[i]];
+            }
+            photoTrack.append(...photos);
+
+            function movePhotos(direction) {
+                const step = photoTrack.children[1].offsetLeft - photoTrack.children[0].offsetLeft;
+                const left = photoTrack.scrollLeft;
+                const maxLeft = photoTrack.scrollWidth - photoTrack.clientWidth;
+                let start = left;
+                // At either end, move a photo to the other side so the loop never runs out
+                if (direction > 0 && left + step > maxLeft + 1) {
+                    photoTrack.append(photoTrack.firstElementChild);
+                    start = left - step;
+                } else if (direction < 0 && left < step - 1) {
+                    photoTrack.prepend(photoTrack.lastElementChild);
+                    start = left + step;
+                }
+                photoTrack.scrollTo({ left: start, behavior: 'instant' });
+                photoTrack.scrollTo({ left: start + direction * step, behavior: 'smooth' });
+            }
+
+            const photoCarousel = document.querySelector('.photo-carousel');
+            let photoTimer;
+            const stopPhotos = () => clearInterval(photoTimer);
+            const startPhotos = () => { stopPhotos(); photoTimer = setInterval(() => movePhotos(1), 4000); };
+            photoCarousel.addEventListener('mouseenter', stopPhotos);
+            photoCarousel.addEventListener('mouseleave', startPhotos);
+            photoTrack.addEventListener('touchstart', stopPhotos, { passive: true });
+            photoTrack.addEventListener('touchend', startPhotos);
+            photoTrack.addEventListener('touchcancel', startPhotos);
+            document.querySelector('.photo-next').addEventListener('click', () => { movePhotos(1); startPhotos(); });
+            document.querySelector('.photo-prev').addEventListener('click', () => { movePhotos(-1); startPhotos(); });
+            startPhotos();
 
             // Scroll to / highlight
 
